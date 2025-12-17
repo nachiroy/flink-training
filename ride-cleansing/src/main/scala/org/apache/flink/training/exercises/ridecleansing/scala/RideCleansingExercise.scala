@@ -64,6 +64,7 @@ object RideCleansingExercise {
   /** Keep only those rides and both start and end in NYC. */
   class NYCFilter extends FilterFunction[TaxiRide] {
     override def filter(taxiRide: TaxiRide): Boolean =
-      throw new MissingSolutionException()
+      GeoUtils.isInNYC(taxiRide.startLon, taxiRide.startLat) &&
+        GeoUtils.isInNYC(taxiRide.endLon, taxiRide.endLat)
   }
 }
